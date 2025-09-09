@@ -1,0 +1,95 @@
+general:
+  event-duration: 30
+  debug: false
+  check-interval: 200
+events:
+  blood-moon:
+    enabled: true
+    biomes:
+      - PLAINS
+      - FOREST
+      - DARK_FOREST
+      - SWAMP
+    triggers:
+      day-count: 7
+      time-of-day: "night"
+      weather: "clear"
+    changes:
+      weather:
+        enabled: true
+        type: "thunder"
+        duration: 1200
+      mob-spawns:
+        enabled: true
+        spawn-rate-multiplier: 2.0
+        additional-mobs:
+          - type: "ZOMBIE"
+            weight: 10
+            min-level: 1
+            max-level: 3
+          - type: "SKELETON"
+            weight: 8
+            min-level: 1
+            max-level: 2
+          - type: "SPIDER"
+            weight: 15
+            min-level: 1
+            max-level: 2
+        disabled-mobs:
+          - "VILLAGER"
+          - "IRON_GOLEM"
+  festival-of-light:
+    enabled: true
+    biomes:
+      - PLAINS
+      - FLOWER_FOREST
+      - MEADOW
+    triggers:
+      day-of-month: 15
+      time-of-day: "day"
+      weather: "clear"
+    changes:
+      weather:
+        enabled: true
+        type: "clear"
+        duration: 2400
+      mob-spawns:
+        enabled: true
+        spawn-rate-multiplier: 0.5
+        additional-mobs:
+          - type: "BEE"
+            weight: 20
+            min-level: 1
+            max-level: 1
+        disabled-mobs:
+          - "HOSTILE"
+  boss-defeat:
+    enabled: true
+    biomes:
+      - NETHER_WASTES
+      - SOUL_SAND_VALLEY
+      - CRIMSON_FOREST
+      - WARPED_FOREST
+    triggers:
+      boss-kill: true
+    changes:
+      weather:
+        enabled: false
+      mob-spawns:
+        enabled: true
+        spawn-rate-multiplier: 0.1
+        additional-mobs:
+          - type: "FIREWORK_ROCKET"
+            weight: 5
+            min-level: 1
+            max-level: 1
+        disabled-mobs:
+          - "HOSTILE"
+messages:
+  event-triggered: "&6[DBE] &eBiome event &a{event} &ehas been triggered in &b{biome}&e!"
+  event-ended: "&6[DBE] &eBiome event &c{event} &ehas ended in &b{biome}&e!"
+  event-reset: "&6[DBE] &aAll biome events have been reset!"
+  no-permission: "&cYou don't have permission to use this command!"
+  invalid-biome: "&cInvalid biome: {biome}"
+  event-not-found: "&cEvent not found: {event}"
+  biome-not-affected: "&cBiome {biome} is not affected by any active events"

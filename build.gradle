@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.alexetrey'
+version = '1.0.0'
+description = 'A plugin that dynamically alters biome behavior based on real-time in-game events'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc-repo'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'sonatype'
+        url = 'https://oss.sonatype.org/content/groups/public/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveClassifier = ''
+    from sourceSets.main.output
+    from sourceSets.main.resources
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+task copyToPlugins(type: Copy) {
+    from jar
+    into 'plugins'
+}
+
+task createPluginsDir {
+    doLast {
+        file('plugins').mkdirs()
+    }
+}
+
+copyToPlugins.dependsOn createPluginsDir

@@ -1,0 +1,25 @@
+name: DynamicBiomeEvents
+version: 1.0.0
+main: com.dynamicbiomeevents.DynamicBiomeEvents
+api-version: 1.21
+author: DynamicBiomeEvents
+description: A plugin that dynamically alters biome behavior based on real-time in-game events
+website: https://github.com/dynamicbiomeevents/DynamicBiomeEvents
+
+commands:
+  dbe:
+    description: Main command for DynamicBiomeEvents
+    usage: /<command> [trigger|reset] [biome]
+    permission: dbe.admin
+    aliases: [dynamicbiomeevents, biomeevents]
+
+permissions:
+  dbe.admin:
+    description: Allows access to all DynamicBiomeEvents commands
+    default: op
+  dbe.trigger:
+    description: Allows triggering biome events
+    default: op
+  dbe.reset:
+    description: Allows resetting biome events
+    default: op
